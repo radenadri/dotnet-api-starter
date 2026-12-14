@@ -1,12 +1,12 @@
 # ==============================================================================
-# Multi-Stage Dockerfile for ASP.NET Core 8 Web API (Bookism)
+# Multi-Stage Dockerfile for ASP.NET Core 10 Web API (Bookism)
 # Best practices: Minimal footprint, cached layers, and non-root user execution
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
 # Stage 1: Build & Publish
 # ------------------------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 WORKDIR /src
 
 # 1. Copy project definition and restore dependencies as distinct layer (cache optimization)
@@ -24,9 +24,9 @@ RUN dotnet publish bookism.csproj \
 # ------------------------------------------------------------------------------
 # Stage 2: Ephemeral Migration Runner (used by docker-compose migration service)
 # ------------------------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS migrator
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS migrator
 WORKDIR /src
-RUN dotnet tool install --global dotnet-ef --version 8.0.8
+RUN dotnet tool install --global dotnet-ef --version 10.0.16
 ENV PATH="$PATH:/root/.dotnet/tools"
 COPY --from=build /src ./
 ENTRYPOINT ["dotnet-ef", "database", "update"]
@@ -34,7 +34,7 @@ ENTRYPOINT ["dotnet-ef", "database", "update"]
 # ------------------------------------------------------------------------------
 # Stage 3: Minimal Production Runtime
 # ------------------------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS final
 WORKDIR /app
 
 # Install curl for reliable health checks inside the container
@@ -48,7 +48,7 @@ ENV ASPNETCORE_HTTP_PORTS=8080 \
 # Copy published binaries from build stage
 COPY --from=build /app/publish ./
 
-# Switch to standard non-root user 'app' (UID 1654 provided in .NET 8 images)
+# Switch to standard non-root user 'app' (UID 1654 provided in .NET 10 images)
 USER app
 
 EXPOSE 8080
