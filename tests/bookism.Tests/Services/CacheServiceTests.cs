@@ -3,7 +3,11 @@ using FluentAssertions;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using bookism.Services;
+using Bookism.Modules.Identity.Services;
+using Bookism.Modules.Catalog.Services;
+using Bookism.Modules.Todos.Services;
+using Bookism.Shared.Services;
+using Bookism.Shared.Middleware;
 using Xunit;
 
 namespace bookism.Tests.Services;

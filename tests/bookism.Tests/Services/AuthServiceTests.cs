@@ -1,11 +1,24 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 using Moq;
-using bookism.Data;
-using bookism.Dto;
-using bookism.Models;
-using bookism.Services;
+using Bookism.Modules.Identity.Data;
+using Bookism.Modules.Catalog.Data;
+using Bookism.Modules.Todos.Data;
+using Bookism.Shared.Health;
+using Bookism.Modules.Identity.Dto;
+using Bookism.Modules.Catalog.Dto;
+using Bookism.Modules.Todos.Dto;
+using Bookism.Shared.Dto;
+using Bookism.Modules.Identity.Models;
+using Bookism.Modules.Catalog.Models;
+using Bookism.Modules.Todos.Models;
+using Bookism.Modules.Identity.Options;
+using Bookism.Modules.Identity.Services;
+using Bookism.Modules.Catalog.Services;
+using Bookism.Modules.Todos.Services;
+using Bookism.Shared.Services;
+using Bookism.Shared.Middleware;
 using Xunit;
 
 namespace bookism.Tests.Services;
@@ -15,24 +28,26 @@ namespace bookism.Tests.Services;
 /// </summary>
 public class AuthServiceTests
 {
-    private readonly AppDbContext _db;
-    private readonly Mock<IConfiguration> _configMock;
+    private readonly IdentityDbContext _db;
+    private readonly IOptions<JwtOptions> _jwtOptions;
     private readonly Mock<ICacheService> _cacheMock;
     private readonly AuthService _service;
 
     public AuthServiceTests()
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
+        var options = new DbContextOptionsBuilder<IdentityDbContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
             .Options;
-        _db = new AppDbContext(options);
-        _configMock = new Mock<IConfiguration>();
-        _configMock.Setup(c => c["Jwt:Key"]).Returns("very_secret_key_1234567890_test_key_12345");
-        _configMock.Setup(c => c["Jwt:Issuer"]).Returns("BookshelfAPI");
-        _configMock.Setup(c => c["Jwt:Audience"]).Returns("BookshelfClient");
+        _db = new IdentityDbContext(options);
+        _jwtOptions = Microsoft.Extensions.Options.Options.Create(new JwtOptions
+        {
+            Key = "very_secret_key_1234567890_test_key_12345",
+            Issuer = "BookshelfAPI",
+            Audience = "BookshelfClient"
+        });
 
         _cacheMock = new Mock<ICacheService>();
-        _service = new AuthService(_db, _configMock.Object, _cacheMock.Object);
+        _service = new AuthService(_db, _jwtOptions, _cacheMock.Object);
     }
 
     [Fact]

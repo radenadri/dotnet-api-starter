@@ -1,10 +1,22 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Moq;
-using bookism.Data;
-using bookism.Dto;
-using bookism.Models;
-using bookism.Services;
+using Bookism.Modules.Identity.Data;
+using Bookism.Modules.Catalog.Data;
+using Bookism.Modules.Todos.Data;
+using Bookism.Shared.Health;
+using Bookism.Modules.Identity.Dto;
+using Bookism.Modules.Catalog.Dto;
+using Bookism.Modules.Todos.Dto;
+using Bookism.Shared.Dto;
+using Bookism.Modules.Identity.Models;
+using Bookism.Modules.Catalog.Models;
+using Bookism.Modules.Todos.Models;
+using Bookism.Modules.Identity.Services;
+using Bookism.Modules.Catalog.Services;
+using Bookism.Modules.Todos.Services;
+using Bookism.Shared.Services;
+using Bookism.Shared.Middleware;
 using Xunit;
 
 namespace bookism.Tests.Services;
@@ -14,16 +26,16 @@ namespace bookism.Tests.Services;
 /// </summary>
 public class BookServiceTests
 {
-    private readonly AppDbContext _db;
+    private readonly CatalogDbContext _db;
     private readonly Mock<ICacheService> _cacheMock;
     private readonly BookService _service;
 
     public BookServiceTests()
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
+        var options = new DbContextOptionsBuilder<CatalogDbContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
             .Options;
-        _db = new AppDbContext(options);
+        _db = new CatalogDbContext(options);
         _cacheMock = new Mock<ICacheService>();
         _service = new BookService(_db, _cacheMock.Object);
     }

@@ -1,6 +1,6 @@
 # Entity Framework Core & Dapper Cheatsheet
 
-Panduan perbandingan arsitektur, sintaks query, manipulasi data, transaksi, optimasi performa (`AsSplitQuery`), `CancellationToken`, dan pola hybrid antara Entity Framework Core dan Dapper pada ASP.NET Core (.NET 8+).
+Panduan perbandingan arsitektur, sintaks query, manipulasi data, transaksi, optimasi performa (`AsSplitQuery`), `CancellationToken`, dan pola hybrid antara Entity Framework Core dan Dapper pada ASP.NET Core (.NET 10 / Modular Monolith).
 
 ---
 
@@ -19,11 +19,13 @@ Panduan perbandingan arsitektur, sintaks query, manipulasi data, transaksi, opti
 
 ## 2. Entity Framework Core
 
-### A. Setup Dependency Injection & Context
+### A. Setup Dependency Injection & Bounded-Context `DbContext`
+Dalam arsitektur Modular Monolith, setiap bounded context memiliki `DbContext` sendiri (`IdentityDbContext`, `CatalogDbContext`, `TodosDbContext`) yang terhubung ke database PostgreSQL yang sama (`bookshelf`, schema `public`):
 ```csharp
-// Program.cs
-builder.Services.AddDbContext<AppDbContext>(opt =>
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+// Contoh pada CatalogModuleExtensions.cs
+services.AddDbContext<CatalogDbContext>(opt =>
+    opt.UseNpgsql(configuration.GetConnectionString("DefaultConnection"))
+       .UseSnakeCaseNamingConvention());
 ```
 
 ---
@@ -55,10 +57,14 @@ var dtos = await _db.Todos
     .Select(t => new TodoResponseDto(t.Id, t.Title))
     .ToListAsync(ct);
 
-// 5. Relasi / Join (Eager Loading)
-var userWithTodos = await _db.Users
-    .Include(u => u.Todos)
-    .FirstOrDefaultAsync(u => u.Id == userId, ct);
+// 5. Relasi / Join Intra-Modul (Eager Loading)
+// Catatan: Eager loading hanya boleh dilakukan di dalam satu bounded context (misal Catalog),
+// DILARANG melakukan EF Core navigation lintas modul (misal TodoItem -> User).
+var bookWithAuthors = await _db.Books
+    .AsNoTracking()
+    .Include(b => b.BookAuthors)
+        .ThenInclude(ba => ba.Author)
+    .FirstOrDefaultAsync(b => b.Id == bookId, ct);
 ```
 
 #### Split Queries vs Single Query (`AsSplitQuery`)

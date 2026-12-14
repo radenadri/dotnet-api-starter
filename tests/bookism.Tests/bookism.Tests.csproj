@@ -24,7 +24,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\bookism.csproj" />
+    <ProjectReference Include="..\..\src\Bookism.Api\Bookism.Api.csproj" />
+    <ProjectReference Include="..\..\src\Bookism.Shared\Bookism.Shared.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Bookism.Modules.Identity\Bookism.Modules.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Bookism.Modules.Catalog\Bookism.Modules.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Bookism.Modules.Todos\Bookism.Modules.Todos.csproj" />
   </ItemGroup>
 
 </Project>

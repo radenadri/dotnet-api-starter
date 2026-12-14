@@ -9,13 +9,18 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 WORKDIR /src
 
-# 1. Copy project definition and restore dependencies as distinct layer (cache optimization)
-COPY bookism.csproj ./
-RUN dotnet restore bookism.csproj
+# 1. Copy project definitions and restore dependencies as distinct layer (cache optimization)
+COPY bookism.sln ./
+COPY src/Bookism.Shared/Bookism.Shared.csproj src/Bookism.Shared/
+COPY src/Modules/Bookism.Modules.Identity/Bookism.Modules.Identity.csproj src/Modules/Bookism.Modules.Identity/
+COPY src/Modules/Bookism.Modules.Catalog/Bookism.Modules.Catalog.csproj src/Modules/Bookism.Modules.Catalog/
+COPY src/Modules/Bookism.Modules.Todos/Bookism.Modules.Todos.csproj src/Modules/Bookism.Modules.Todos/
+COPY src/Bookism.Api/Bookism.Api.csproj src/Bookism.Api/
+RUN dotnet restore src/Bookism.Api/Bookism.Api.csproj
 
 # 2. Copy the remaining source files and compile
-COPY . ./
-RUN dotnet publish bookism.csproj \
+COPY src/ src/
+RUN dotnet publish src/Bookism.Api/Bookism.Api.csproj \
     -c Release \
     -o /app/publish \
     --no-restore \
@@ -57,4 +62,4 @@ EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
     CMD curl -f http://localhost:8080/health/ready || exit 1
 
-ENTRYPOINT ["dotnet", "bookism.dll"]
+ENTRYPOINT ["dotnet", "Bookism.Api.dll"]

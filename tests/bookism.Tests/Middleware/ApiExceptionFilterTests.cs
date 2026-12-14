@@ -5,8 +5,15 @@ using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging.Abstractions;
-using bookism.Controllers;
-using bookism.Dto;
+using Bookism.Api.Controllers;
+using Bookism.Modules.Identity.Controllers;
+using Bookism.Modules.Catalog.Controllers;
+using Bookism.Modules.Todos.Controllers;
+using Bookism.Shared.Filters;
+using Bookism.Modules.Identity.Dto;
+using Bookism.Modules.Catalog.Dto;
+using Bookism.Modules.Todos.Dto;
+using Bookism.Shared.Dto;
 using Xunit;
 
 namespace bookism.Tests.Middleware;

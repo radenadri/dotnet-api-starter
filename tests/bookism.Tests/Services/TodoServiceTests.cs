@@ -1,8 +1,18 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
-using bookism.Data;
-using bookism.Dto;
-using bookism.Services;
+using Bookism.Modules.Identity.Data;
+using Bookism.Modules.Catalog.Data;
+using Bookism.Modules.Todos.Data;
+using Bookism.Shared.Health;
+using Bookism.Modules.Identity.Dto;
+using Bookism.Modules.Catalog.Dto;
+using Bookism.Modules.Todos.Dto;
+using Bookism.Shared.Dto;
+using Bookism.Modules.Identity.Services;
+using Bookism.Modules.Catalog.Services;
+using Bookism.Modules.Todos.Services;
+using Bookism.Shared.Services;
+using Bookism.Shared.Middleware;
 using Xunit;
 
 namespace bookism.Tests.Services;
@@ -12,16 +22,16 @@ namespace bookism.Tests.Services;
 /// </summary>
 public class TodoServiceTests
 {
-    private readonly AppDbContext _db;
+    private readonly TodosDbContext _db;
     private readonly TodoService _service;
     private readonly Guid _userId = Guid.NewGuid();
 
     public TodoServiceTests()
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
+        var options = new DbContextOptionsBuilder<TodosDbContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
             .Options;
-        _db = new AppDbContext(options);
+        _db = new TodosDbContext(options);
         _service = new TodoService(_db);
     }
 

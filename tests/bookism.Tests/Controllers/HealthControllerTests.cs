@@ -4,9 +4,19 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 using StackExchange.Redis;
-using bookism.Controllers;
-using bookism.Data;
-using bookism.Dto;
+using Bookism.Api.Controllers;
+using Bookism.Modules.Identity.Controllers;
+using Bookism.Modules.Catalog.Controllers;
+using Bookism.Modules.Todos.Controllers;
+using Bookism.Shared.Filters;
+using Bookism.Modules.Identity.Data;
+using Bookism.Modules.Catalog.Data;
+using Bookism.Modules.Todos.Data;
+using Bookism.Shared.Health;
+using Bookism.Modules.Identity.Dto;
+using Bookism.Modules.Catalog.Dto;
+using Bookism.Modules.Todos.Dto;
+using Bookism.Shared.Dto;
 using Xunit;
 
 namespace bookism.Tests.Controllers;
@@ -16,14 +26,14 @@ namespace bookism.Tests.Controllers;
 /// </summary>
 public class HealthControllerTests
 {
-    private readonly AppDbContext _dbContext;
+    private readonly IdentityDbContext _dbContext;
 
     public HealthControllerTests()
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
+        var options = new DbContextOptionsBuilder<IdentityDbContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
             .Options;
-        _dbContext = new AppDbContext(options);
+        _dbContext = new IdentityDbContext(options);
     }
 
     [Fact]

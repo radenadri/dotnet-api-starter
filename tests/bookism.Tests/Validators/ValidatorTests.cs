@@ -1,6 +1,11 @@
 using FluentAssertions;
-using bookism.Dto;
-using bookism.Validators;
+using Bookism.Modules.Identity.Dto;
+using Bookism.Modules.Catalog.Dto;
+using Bookism.Modules.Todos.Dto;
+using Bookism.Shared.Dto;
+using Bookism.Modules.Identity.Validators;
+using Bookism.Modules.Catalog.Validators;
+using Bookism.Modules.Todos.Validators;
 using Xunit;
 
 namespace bookism.Tests.Validators;

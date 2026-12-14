@@ -1,6 +1,6 @@
 # ASP.NET Core Controller, DTO & Health Check Cheatsheet
 
-Panduan perancangan Controller, Action Result, Binding, Authentication, Validation, Error Handling, Response Envelope, dan Service Health Check pada ASP.NET Core Web API (.NET 8+) yang selaras dengan **Standar Internal RESTful API & Service Health Check**.
+Panduan perancangan Controller, Action Result, Binding, Authentication, Validation, Error Handling, Response Envelope, dan Service Health Check pada ASP.NET Core Web API (.NET 10 / Modular Monolith) yang selaras dengan **Standar Internal RESTful API & Service Health Check**.
 
 ---
 
@@ -43,6 +43,8 @@ public class ItemsController : ControllerBase
 - `[ApiController]`: Mengaktifkan validasi model otomatis, inferensi binding attribute, dan otomatis mengevaluasi ModelState.
 - `ControllerBase`: Base class ringan tanpa view engine MVC (khusus RESTful Web API).
 - Target **Richardson Maturity Level 2**: Resource URI eksplisit + HTTP Verb yang tepat + Status Code yang benar.
+- **Modular Monolith Discovery**: Karena controller berada di assembly modul (`Bookism.Modules.Identity`, `Bookism.Modules.Catalog`, `Bookism.Modules.Todos`), `Bookism.Api` mendaftarkannya secara eksplisit via `.AddApplicationPart(typeof(*ModuleExtensions).Assembly)`.
+- **Decoupled Health Check**: `HealthController` di `Bookism.Api` menggunakan abstraksi `IDatabaseHealthCheck` dari `Bookism.Shared` agar tidak terikat ke `DbContext` modul tertentu.
 
 ---
 
