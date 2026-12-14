@@ -4,7 +4,7 @@ using Bookism.Modules.Catalog;
 using Bookism.Modules.Identity;
 using Bookism.Modules.Todos;
 
-namespace bookism.Tests.Architecture;
+namespace Bookism.Architecture.Tests;
 
 /// <summary>
 /// Enforces Modular Monolith assembly isolation boundaries:

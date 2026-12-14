@@ -6,20 +6,14 @@ using Moq;
 using StackExchange.Redis;
 using Bookism.Api.Controllers;
 using Bookism.Modules.Identity.Controllers;
-using Bookism.Modules.Catalog.Controllers;
-using Bookism.Modules.Todos.Controllers;
 using Bookism.Shared.Filters;
 using Bookism.Modules.Identity.Data;
-using Bookism.Modules.Catalog.Data;
-using Bookism.Modules.Todos.Data;
 using Bookism.Shared.Health;
 using Bookism.Modules.Identity.Dto;
-using Bookism.Modules.Catalog.Dto;
-using Bookism.Modules.Todos.Dto;
 using Bookism.Shared.Dto;
 using Xunit;
 
-namespace bookism.Tests.Controllers;
+namespace Bookism.Api.Tests.Controllers;
 
 /// <summary>
 /// Unit tests for HealthController covering liveness, readiness, startup, and dependencies probes.

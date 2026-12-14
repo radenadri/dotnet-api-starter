@@ -1,21 +1,15 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
-using Bookism.Modules.Identity.Data;
-using Bookism.Modules.Catalog.Data;
 using Bookism.Modules.Todos.Data;
 using Bookism.Shared.Health;
-using Bookism.Modules.Identity.Dto;
-using Bookism.Modules.Catalog.Dto;
 using Bookism.Modules.Todos.Dto;
 using Bookism.Shared.Dto;
-using Bookism.Modules.Identity.Services;
-using Bookism.Modules.Catalog.Services;
 using Bookism.Modules.Todos.Services;
 using Bookism.Shared.Services;
 using Bookism.Shared.Middleware;
 using Xunit;
 
-namespace bookism.Tests.Services;
+namespace Bookism.Modules.Todos.Tests.Services;
 
 /// <summary>
 /// Unit tests for TodoService write operations using EF Core InMemory database.

@@ -44,7 +44,7 @@ jobs:
 
       - name: Execute Tests & Generate Code Coverage
         run: |
-          dotnet test tests/bookism.Tests/bookism.Tests.csproj \
+          dotnet test bookism.sln \
             -c Release \
             --no-build \
             --collect:"XPlat Code Coverage" \

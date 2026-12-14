@@ -2,23 +2,16 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
-using Bookism.Api.Controllers;
-using Bookism.Modules.Identity.Controllers;
 using Bookism.Modules.Catalog.Controllers;
-using Bookism.Modules.Todos.Controllers;
 using Bookism.Shared.Filters;
-using Bookism.Modules.Identity.Dto;
 using Bookism.Modules.Catalog.Dto;
-using Bookism.Modules.Todos.Dto;
 using Bookism.Shared.Dto;
-using Bookism.Modules.Identity.Services;
 using Bookism.Modules.Catalog.Services;
-using Bookism.Modules.Todos.Services;
 using Bookism.Shared.Services;
 using Bookism.Shared.Middleware;
 using Xunit;
 
-namespace bookism.Tests.Controllers;
+namespace Bookism.Modules.Catalog.Tests.Controllers;
 
 /// <summary>
 /// Unit tests for BookController covering GetAll, GetById, Create, Update, and Delete.

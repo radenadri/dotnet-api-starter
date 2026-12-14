@@ -1,25 +1,17 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Moq;
-using Bookism.Modules.Identity.Data;
 using Bookism.Modules.Catalog.Data;
-using Bookism.Modules.Todos.Data;
 using Bookism.Shared.Health;
-using Bookism.Modules.Identity.Dto;
 using Bookism.Modules.Catalog.Dto;
-using Bookism.Modules.Todos.Dto;
 using Bookism.Shared.Dto;
-using Bookism.Modules.Identity.Models;
 using Bookism.Modules.Catalog.Models;
-using Bookism.Modules.Todos.Models;
-using Bookism.Modules.Identity.Services;
 using Bookism.Modules.Catalog.Services;
-using Bookism.Modules.Todos.Services;
 using Bookism.Shared.Services;
 using Bookism.Shared.Middleware;
 using Xunit;
 
-namespace bookism.Tests.Services;
+namespace Bookism.Modules.Catalog.Tests.Services;
 
 /// <summary>
 /// Unit tests for BookService write commands and cache eviction using EF Core InMemory database.

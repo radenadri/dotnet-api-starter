@@ -10,14 +10,17 @@ Panduan pengujian otomatis pada `Bookism` (.NET 10) menggunakan **xUnit**, **Moq
 export PATH="/usr/local/share/dotnet:$PATH"
 cd /Users/macbook/Documents/Work/KAI/sandbox/bookism
 
-# 1. Jalankan seluruh unit & architecture tests
+# 1. Jalankan seluruh unit & architecture tests (6 test projects)
 dotnet test bookism.sln
 
-# 2. Filter test spesifik (misal AuthServiceTests atau ModuleBoundaryTests)
-dotnet test --filter "FullyQualifiedName~ModuleBoundaryTests"
+# 2. Jalankan test untuk satu domain modul saja
+dotnet test tests/Modules/Bookism.Modules.Identity.Tests/Bookism.Modules.Identity.Tests.csproj
 
-# 3. Kumpulkan Code Coverage (OpenCover) untuk SonarQube (>= 70%)
-dotnet test --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+# 3. Filter test spesifik (misal ModuleBoundaryTests)
+dotnet test bookism.sln --filter "FullyQualifiedName~ModuleBoundaryTests"
+
+# 4. Kumpulkan Code Coverage (OpenCover) untuk SonarQube (>= 70%)
+dotnet test bookism.sln --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
 ```
 
 ---
@@ -47,7 +50,7 @@ else
 
 ## 3. Architecture Boundary Tests (`ModuleBoundaryTests`)
 
-Dalam Modular Monolith, kita mengunci agar modul tidak saling bergantung secara tidak sengaja menggunakan refleksi assembly di `tests/bookism.Tests/Architecture/ModuleBoundaryTests.cs`:
+Dalam Modular Monolith, kita mengunci agar modul tidak saling bergantung secara tidak sengaja menggunakan refleksi assembly di `tests/Bookism.Architecture.Tests/ModuleBoundaryTests.cs`:
 
 ```csharp
 [Fact]

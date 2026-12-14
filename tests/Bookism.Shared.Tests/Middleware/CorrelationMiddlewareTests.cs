@@ -1,13 +1,10 @@
 using FluentAssertions;
 using Microsoft.AspNetCore.Http;
-using Bookism.Modules.Identity.Services;
-using Bookism.Modules.Catalog.Services;
-using Bookism.Modules.Todos.Services;
 using Bookism.Shared.Services;
 using Bookism.Shared.Middleware;
 using Xunit;
 
-namespace bookism.Tests.Middleware;
+namespace Bookism.Shared.Tests.Middleware;
 
 /// <summary>
 /// Unit tests for CorrelationMiddleware verifying X-Request-ID propagation.
