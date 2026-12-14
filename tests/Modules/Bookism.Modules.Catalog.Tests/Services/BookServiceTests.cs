@@ -7,6 +7,7 @@ using Bookism.Modules.Catalog.Dto;
 using Bookism.Shared.Dto;
 using Bookism.Modules.Catalog.Models;
 using Bookism.Modules.Catalog.Services;
+using Bookism.Shared.Logging;
 using Bookism.Shared.Services;
 using Bookism.Shared.Middleware;
 using Xunit;
@@ -29,7 +30,7 @@ public class BookServiceTests
             .Options;
         _db = new CatalogDbContext(options);
         _cacheMock = new Mock<ICacheService>();
-        _service = new BookService(_db, _cacheMock.Object);
+        _service = new BookService(_db, _cacheMock.Object, new WideEventContext());
     }
 
     [Fact]

@@ -2,6 +2,7 @@ using System.Data;
 using Dapper;
 using Microsoft.EntityFrameworkCore;
 using Bookism.Modules.Catalog.Data;
+using Bookism.Shared.Logging;
 using Bookism.Shared.Services;
 using Bookism.Modules.Catalog.Dto;
 using Bookism.Modules.Catalog.Models;
@@ -30,13 +31,15 @@ public class BookService : IBookService
 {
     private readonly CatalogDbContext _db;
     private readonly ICacheService _cache;
+    private readonly IWideEventContext _wideEvent;
     private const string BookDetailCachePrefix = "books:";
     private const string BookListCachePrefix = "books:list:";
 
-    public BookService(CatalogDbContext db, ICacheService cache)
+    public BookService(CatalogDbContext db, ICacheService cache, IWideEventContext wideEvent)
     {
         _db = db;
         _cache = cache;
+        _wideEvent = wideEvent;
     }
 
     /// <summary>
@@ -59,8 +62,16 @@ public class BookService : IBookService
         var cached = await _cache.GetAsync<BookListCacheEntry>(cacheKey, ct);
         if (cached != null)
         {
+            _wideEvent.SetBusiness("catalog.operation", "list_books");
+            _wideEvent.SetBusiness("cache.hit", true);
+            _wideEvent.SetBusiness("catalog.total_count", cached.TotalCount);
             return (cached.Items, cached.TotalCount);
         }
+
+        _wideEvent.SetBusiness("catalog.operation", "list_books");
+        _wideEvent.SetBusiness("cache.hit", false);
+        _wideEvent.SetBusiness("catalog.page", safePage);
+        _wideEvent.SetBusiness("catalog.limit", safeLimit);
 
         // 2. Fetch from database using Dapper
         var offset = (safePage - 1) * safeLimit;

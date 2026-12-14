@@ -10,10 +10,32 @@ using Bookism.Modules.Identity;
 using Bookism.Modules.Todos;
 using Bookism.Shared.Dto;
 using Bookism.Shared.Filters;
+using Bookism.Shared.Logging;
 using Bookism.Shared.Middleware;
+using Bookism.Shared.Options;
 using Bookism.Shared.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Single structured JSON logger for production observability
+builder.Logging.ClearProviders();
+builder.Logging.AddJsonConsole(opt =>
+{
+    opt.IncludeScopes = false;
+    opt.TimestampFormat = "yyyy-MM-ddTHH:mm:ss.fffZ";
+    opt.UseUtcTimestamp = true;
+});
+
+// Environment characteristics & Wide Event accumulator
+builder.Services.Configure<ServiceMetadataOptions>(opt =>
+{
+    builder.Configuration.GetSection(ServiceMetadataOptions.SectionName).Bind(opt);
+    opt.Environment = builder.Environment.EnvironmentName;
+    opt.CommitHash = builder.Configuration["GIT_COMMIT_SHA"] ?? opt.CommitHash;
+    opt.Region = builder.Configuration["DEPLOYMENT_REGION"] ?? opt.Region;
+    opt.Version = builder.Configuration["SERVICE_VERSION"] ?? opt.Version;
+});
+builder.Services.AddScoped<IWideEventContext, WideEventContext>();
 
 // Shared Infrastructure: Redis Distributed Cache
 var redisConnectionStr = builder.Configuration.GetConnectionString("Redis");
@@ -151,6 +173,7 @@ builder.Services.AddCors(opt =>
 var app = builder.Build();
 
 app.UseMiddleware<CorrelationMiddleware>();
+app.UseMiddleware<WideEventMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {

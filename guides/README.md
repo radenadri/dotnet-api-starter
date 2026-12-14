@@ -14,6 +14,7 @@ Koleksi referensi teknis, pola arsitektur, dan data seed untuk pengembangan **Bo
 | [cheatsheet-caching-security.md](cheatsheet-caching-security.md) | Redis Cache-Aside, prefix eviction, `JwtOptions` (`ValidateOnStart`), HttpOnly cookies, Rate Limiting | Caching & keamanan |
 | [cheatsheet-testing.md](cheatsheet-testing.md) | xUnit/Moq/FluentAssertions, `IsRelational()` guard, `ModuleBoundaryTests`, `WebApplicationFactory` | Pengujian & SonarQube coverage |
 | [cheatsheet-background-and-observability.md](cheatsheet-background-and-observability.md) | `BackgroundService`, `System.Threading.Channels`, Polly v8, OutputCache, OpenTelemetry, `dotnet-counters` | Blueprint fitur Roadmap lanjutan |
+| [cheatsheet-logging.md](cheatsheet-logging.md) | Wide Events (Canonical Log Lines), `IWideEventContext`, `AddJsonConsole`, environment metadata | Standar logging production |
 | [seed_data.sql](seed_data.sql) | Data awal PostgreSQL (books, authors, publishers, categories, formats, junction tables) | Script SQL seed |
 
 ---

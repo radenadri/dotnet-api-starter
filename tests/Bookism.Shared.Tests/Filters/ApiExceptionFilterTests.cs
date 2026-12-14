@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.Extensions.Logging.Abstractions;
 using Bookism.Shared.Filters;
 using Bookism.Shared.Dto;
+using Bookism.Shared.Logging;
 using Xunit;
 
 namespace Bookism.Shared.Tests.Filters;
@@ -20,7 +20,8 @@ public class ApiExceptionFilterTests
     public void OnException_ShouldFormat500ApiErrorResponse()
     {
         // Arrange
-        var filter = new ApiExceptionFilter(NullLogger<ApiExceptionFilter>.Instance);
+        var wideEvent = new WideEventContext();
+        var filter = new ApiExceptionFilter(wideEvent);
         var httpContext = new DefaultHttpContext();
         httpContext.Items["TraceId"] = "trace-err-999";
 
@@ -43,6 +44,7 @@ public class ApiExceptionFilterTests
         error.Should().NotBeNull();
         error!.Error.Message.Should().Be("Terjadi kesalahan internal pada server");
         error.Error.TraceId.Should().Be("trace-err-999");
+        wideEvent.Error.Should().NotBeNull();
     }
 }
 

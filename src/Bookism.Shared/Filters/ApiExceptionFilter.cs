@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
-using Microsoft.Extensions.Logging;
 using Bookism.Shared.Dto;
+using Bookism.Shared.Logging;
 using Bookism.Shared.Middleware;
 
 namespace Bookism.Shared.Filters;
@@ -13,18 +13,18 @@ namespace Bookism.Shared.Filters;
 /// </summary>
 public class ApiExceptionFilter : IExceptionFilter
 {
-    private readonly ILogger<ApiExceptionFilter> _logger;
+    private readonly IWideEventContext _wideEvent;
 
-    public ApiExceptionFilter(ILogger<ApiExceptionFilter> logger)
+    public ApiExceptionFilter(IWideEventContext wideEvent)
     {
-        _logger = logger;
+        _wideEvent = wideEvent;
     }
 
     public void OnException(ExceptionContext context)
     {
         var traceId = CorrelationMiddleware.GetTraceId(context.HttpContext);
 
-        _logger.LogError(context.Exception, "Unhandled exception occurred. TraceId: {TraceId}", traceId);
+        _wideEvent.SetError(context.Exception);
 
         var errorResponse = new ApiErrorResponse(new ApiErrorDetail(
             Message: "Terjadi kesalahan internal pada server",
